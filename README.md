@@ -67,126 +67,57 @@ usdt-tracker/
 ```bash
 
 cd backend
-
 npm install
 
+```
 
 
-env Dosyası
+```INFURA_URL=https://mainnet.infura.io/v3/<YOUR_INFURA_KEY>```
+Firebase Admin key
+backend/ içine firebase-key.json dosyanızı koyun.
+Bu dosya GitHub'a yüklenmez, .gitignore içinde olmalıdır.
 
-backend klasöründe .env dosyası oluşturun:
-
-
-
-ini
-
-Kopyala
-
-Düzenle
-
-INFURA\_URL=https://mainnet.infura.io/v3/YOUR\_INFURA\_PROJECT\_ID
-
-Firebase Service Account
-
-firebase-key.json dosyasını backend klasörüne ekleyin.
-
-
-
-Bu dosya repo içinde paylaşılmaz, kendi Firebase projenizden oluşturun.
-
-
-
-Firebase Console → Project Settings → Service Accounts → Generate new private key.
-
-
-
-Backend’i Başlat
-
-bash
-
-Kopyala
-
-Düzenle
-
-npm run start:dev
+Backend'i çalıştır
 
 
 
 2️⃣ Frontend Kurulumu
 
 
-
-bash
-
-Kopyala
-
-Düzenle
+```bash
 
 cd frontend
-
 npm install
 
-Firebase Web Config
+```
+Firebase Config
+frontend/src/FirebaseMessaging.js içinde kendi Firebase Web API Key, Sender ID, App ID ve VAPID key bilgilerinizi girin.
 
-src/FirebaseMessaging.js dosyasında kendi Firebase web config bilgilerinizi girin.
-
-
-
-public/firebase-messaging-sw.js içinde de aynı config’i kullanın.
-
-
-
-Frontend’i Başlat
-
-bash
-
-Kopyala
-
-Düzenle
-
-npm start
-
+Frontend'i çalıştır
 
 
 3️⃣ Çalıştırma Sırası
 
 
-
 Önce backend’i başlatın (blockchain’i dinlemeye başlar).
 
-
-
 Sonra frontend’i başlatın (tarayıcıdan FCM token alınır).
-
-
 
 Tarayıcıda bildirim iznini verin.
 
 
-
 🔔 Bildirim Akışı
-
-
 
 Backend, Ethereum mainnet’te 100,000 USDT ve üzerindeki transferleri dinler.
 
-
-
 Büyük bir transfer algılandığında, kayıtlı FCM token’larına bildirim gönderilir.
-
-
 
 Tarayıcı push notification olarak bildirimi gösterir.
 
 
-
 ⚠️ Önemli Notlar
 
-
-
 firebase-key.json dosyası .gitignore içinde olmalı ve asla GitHub’a yüklenmemeli.
-
-
 
 Infura URL’nizi .env dosyasında saklayın.
 
